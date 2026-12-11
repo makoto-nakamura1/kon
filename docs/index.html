@@ -78,7 +78,7 @@ img{max-width:100%}
 .roomcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:var(--shadow)}
 .roomframe{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--peri-pale)}
 .roomframe img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
-.bubble{position:absolute;top:14px;right:14px;max-width:64%;background:#fff;color:#22263f;border-radius:999px;padding:9px 17px;font-weight:700;font-size:.92rem;box-shadow:0 6px 18px rgba(30,30,80,.22);line-height:1.45}
+.bubble{position:absolute;top:14px;right:14px;max-width:64%;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid rgba(82,102,201,.25);color:#22263f;border-radius:999px;padding:9px 17px;font-weight:700;font-size:.92rem;box-shadow:0 6px 18px rgba(30,30,80,.28);line-height:1.45}
 .bubble::after{content:"";position:absolute;left:20px;bottom:-13px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:-13px 7px 0 -2px #fff}
 .roommeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:13px;padding:0 4px}
 .avatarmini{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--peri-soft)}
@@ -184,12 +184,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
       <div>
         <span class="knock"><i></i> コン、とノックするアプリ</span>
         <h1 class="wordmark">Kon<span>.</span></h1>
-        <p class="tagline">友だちの部屋をノックして、<br>「今なにしてる？」を一枚の絵で見る。</p>
-        <p class="lead">Kon は、自分の「今」が小さなキャラクターのいるお部屋のドット絵になって見える、招待制の小さな近況アプリです。予定やステータスが変わると、お部屋の絵も変わります。相手のお部屋は、ノックしてそっと覗く感覚で開きます。</p>
+        <p class="tagline">通知に急かされない。<br>友だちの部屋をノックしたときだけ、<br>「今なにしてる？」をそっと覗く。</p>
+        <p class="lead">Kon は、自分の「今」が小さなキャラクターのいるお部屋のドット絵になって見える、招待制の小さな近況アプリです。相手の近況が通知で割り込んでくることはありません。こちらから「コン」と訪ねたときにだけ見えて、開いている間に画面が勝手に切り替わることもない。急かされない、安心できる距離感です。</p>
         <div class="pillrow">
           <span class="pill">名前の由来：ノックの音「コン」</span>
           <span class="pill">世界観：小さなミニチュアのお部屋</span>
           <span class="pill">見られるのは招待した相手だけ</span>
+          <span class="pill">通知に急かされない距離感</span>
         </div>
         <div class="cta">
           <a class="btn primary" href="#install">自分のKonを作る</a>
@@ -220,8 +221,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
     <div class="sec-head"><h2>Konとは<span class="dot">。</span></h2><p>「今」が、言葉じゃなく絵で伝わること</p></div>
     <div class="grid3">
       <div class="card"><div class="num">1</div><h3>今が一枚のシーンになる</h3><p>ステータス・場所・服装・その時間帯の予定が、キャラクターのいる小さなお部屋のドット絵になります。「仕事中」「ジム」「お休み中」が、文章を読まなくても一目で分かります。</p></div>
-      <div class="card"><div class="num heart">♥</div><h3>ノックして覗く距離感</h3><p>相手の近況は通知で割り込んできません。こちらから「コン」と訪ねたときにだけ見ます。連絡を取り合うほどでもないけれど、元気かな、が分かる距離感です。</p></div>
-      <div class="card"><div class="num star">★</div><h3>見ている間は勝手に変わらない</h3><p>開いている画面が目の前で勝手に入れ替わることはありません。新しい投稿は上部に控えめなお知らせで知らせ、タップしたときだけ読み込みます。</p></div>
+      <div class="card"><div class="num heart">♥</div><h3>通知に急かされない距離感</h3><p>相手の近況は、通知で割り込んできません。返事を急かされることもありません。こちらから「コン」とノックして訪ねたときにだけ、そっと覗けます。連絡を取り合うほどでもないけれど、元気かな、が分かる距離感です。</p></div>
+      <div class="card"><div class="num star">★</div><h3>見ている間は、画面が勝手に変わらない</h3><p>開いている画面が目の前で勝手に入れ替わることはありません。新しい投稿が来ても、上部に控えめなお知らせが出るだけ。読み込むかどうかは、タップするあなた次第です。</p></div>
+    </div>
+    <h3 class="maru" style="font-size:1.2rem;margin:30px 0 12px">仕組みのこだわり — 気兼ねなく続けられる理由</h3>
+    <div class="grid2">
+      <div class="card"><div class="num">⌂</div><h3>みんなで使っても、誰か一人の負担にならない</h3><p>Kon 専用のサーバーも、運営側のAIの利用枠も使いません。お部屋の絵づくりや Kon の構築は、各自の Muse の中で完結します。グループの投稿や設定は共有スプレッドシートに、写真やお部屋の画像は共有の Google Drive に置いて、メンバー同士で分け合います。だから、使う人が増えても作った人の負担は増えません。気兼ねなく、身内だけで続けられます。</p></div>
+      <div class="card"><div class="num heart">◷</div><h3>カレンダーをつなげば、更新の手間いらず</h3><p>Googleカレンダーから予定を取り込むだけで、今の予定に合わせてお部屋のシーン・場所・服装が自動で切り替わります。仕事の時間は書斎、ジムの時間はトレーニング姿、というように。毎回手で近況を書き直さなくても、予定表がそのまま「今」の記録になります。</p></div>
     </div>
   </section>
 
@@ -245,6 +251,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
         <li>進行中の予定があれば、その予定名が「今の状態」になります。なければ手入力の「今」、どちらもなければ「お休み中」</li>
         <li>場所は予定に、服装はその日の予定に紐づきます</li>
         <li>ホームのカードをタップすると編集がその場で開き、保存するとお部屋が描き替わります</li>
+        <li>Googleカレンダーをつないでおけば、予定の切り替わりに合わせて「今」も自動で変わるので、更新の手間はほとんどありません</li>
       </ul></div>
     </div>
 
@@ -277,7 +284,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
       <div class="card"><h3>スケジュール</h3><p>自分の予定だけを表示するタブです。</p><ul>
         <li>長押しで予定の登録を始められます。終了時刻は省略でき、次の予定が始まるまで続きます</li>
         <li>予定が重なると保存できず、どこが重なるか教えてくれます</li>
-        <li>Googleカレンダーから予定を取り込めます</li>
+        <li>Googleカレンダーから予定を取り込めます。取り込むだけで、今の予定に合わせてお部屋のシーン・場所・服装が自動で切り替わります</li>
         <li>進行中の予定が、そのままホームの「今」とお部屋のシーンになります</li>
       </ul></div>
       <div class="card"><h3>プロフィール</h3><p>「相手から見える自分」を確認して、その場で直せるタブです。</p><ul>
@@ -317,7 +324,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
       <div class="card">
         <h3>毎日の使い方は3つだけ</h3>
         <div class="steps">
-          <div class="step"><div><b>自分の「今」を更新する</b><p>ホームで場所・服装・ひとことを編集して保存すると、お部屋の絵が描き替わります。予定を入れておけば、予定に合わせて「今」が切り替わります。</p></div></div>
+          <div class="step"><div><b>自分の「今」を更新する</b><p>ホームで場所・服装・ひとことを編集して保存すると、お部屋の絵が描き替わります。Googleカレンダーをつないでおけば、予定に合わせてお部屋のシーン・場所・服装が自動で切り替わるので、毎日の更新はほとんど手間いらずです。</p></div></div>
           <div class="step"><div><b>友だちのお部屋を覗く</b><p>グループを開いて、みんなのお部屋タイルを見るだけ。気になったらプロフィールを開いて、場所や服装まで見られます。</p></div></div>
           <div class="step"><div><b>グループに投稿する</b><p>タイムラインに写真やひとことを投稿したり、気になるリンクをブックマークに貯めたり。</p></div></div>
         </div>
@@ -325,7 +332,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
     </div>
     <div class="card" style="margin-top:14px">
       <h3>データの置き方とプライバシー</h3>
-      <p>Kon は公開SNSではありません。お部屋や投稿が見えるのは、同じグループのメンバーだけです。グループのデータ（投稿文・ブックマーク・アバター設定・予定）はグループ管理者が用意する共有スプレッドシートに、画像（投稿写真・お部屋画像）は共有Driveフォルダに置かれ、メンバーの Kon 同士で同期されます。</p>
+      <p>Kon は公開SNSではありません。お部屋や投稿が見えるのは、同じグループのメンバーだけです。投稿や設定はグループで共有するスプレッドシートに、写真やお部屋の画像は共有の Google Drive フォルダに置かれ、メンバーの画面に同じ内容が届きます。お部屋の絵づくりは各自の Muse が行うので、運営側のサーバーやAIの利用枠を使うことはありません。使う人が増えても、誰か一人の負担にはならない仕組みです。</p>
     </div>
   </section>
 
@@ -358,6 +365,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:v
     <details><summary>名前の由来は？</summary><p>友だちの部屋のドアを「コン」とノックして、そっと覗く感覚から来ています。通知で割り込むのではなく、訪ねたときにだけ相手の「今」が見える、という距離感を表した名前です。</p></details>
     <details><summary>お部屋の絵はいつ変わりますか？</summary><p>「今」や予定を保存したときに、その場で新しい絵が生成されます（約30秒）。絵の時間帯は生成した瞬間の時刻に合わせます。気に入らなければ「今の設定で作り直す」で描き直せます。</p></details>
     <details><summary>誰に何が見えますか？</summary><p>同じグループのメンバーにだけ、お部屋画像・名前・今の状態・場所・服装・タイムライン投稿・ブックマークが見えます。スケジュールタブの予定一覧は自分だけの表示です。グループの招待をロックすれば、新しい人は参加できません。</p></details>
+    <details><summary>運営のサーバーや、作った人のAI利用枠を使いますか？</summary><p>使いません。Kon の構築もお部屋画像の生成も、各自の Muse の中で完結します。グループの投稿や設定は共有スプレッドシート、写真やお部屋画像は共有の Google Drive でメンバー同士が分け合います。利用者が増えても運営側の負担は増えないので、気兼ねなく身内で続けられます。</p></details>
+    <details><summary>近況の更新は面倒ではありませんか？</summary><p>Googleカレンダーから予定を取り込むだけで、今の予定に合わせてお部屋のシーン・場所・服装が自動で切り替わります。手で書き直すのは、ひとことを添えたいときくらいで大丈夫です。</p></details>
     <details><summary>友だちを招待するには？</summary><p>グループ画面の共有ボタンから招待コード／招待QRを発行して送ってください。受け取った人は、QRを読み取るかコードを貼るだけで参加できます。相手がまだ Kon を持っていなくても、QRから作成と参加が続けて行えます。</p></details>
   </section>
 
