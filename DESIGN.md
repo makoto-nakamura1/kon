@@ -5,9 +5,11 @@
 **文章の印象表現（「淡い青」など）ではなく、この数値を正としてください。**
 画面リファレンス画像（`assets/screens/`）と食い違う場合は、画像と数値の両方に合わせてください。
 
-なお、実測元は作者の「マイルーム」（家計簿タブを含む6タブ版）です。
-Kon 共有仕様は5タブ（ホーム／タイムライン／ブックマーク／スケジュール／プロフィール）なので、
-タブバーの列数だけ5に読み替えてください。それ以外の数値は共通です。
+なお、実測元は作者の「マイルーム」（家計簿タブを含む4タブ版）です。
+Kon 共有仕様は3タブ（ホーム／スケジュール／プロフィール）なので、
+タブバーの列数だけ3に読み替えてください。それ以外の数値は共通です。
+2026-12-11、スペース誤削除後の作り直しで旧数値とのずれが判明したため、
+削除直前の実機スクリーンショットに寄せ直した確定値へ更新済みです。
 
 ## 1. カラートークン
 
@@ -17,19 +19,19 @@ CSS変数として定義し、全画面でこの変数だけを使うこと。�
 
 | 変数 | 値 | 用途 |
 |---|---|---|
-| `--bg` | `#edf0f8` | 画面背景 |
-| `--surface` | `#fbfcff` | カード面・タブバー |
-| `--surface-alt` | `#e3e9f6` | 一段濃い面（時計カード・画像プレースホルダ） |
-| `--text` | `#39415e` | 本文・名前タグ地 |
-| `--dim` | `#7c86a3` | 補助文字・非選択タブ |
-| `--border` | `#c3cee8` | 枠線 |
-| `--accent` | `#7d92c4` | アクセント（選択タブ・主ボタン・アイコン） |
+| `--bg` | `#edeff6` | 画面背景 |
+| `--surface` | `#ffffff` | カード面・タブバー・時計ストリップ |
+| `--surface-alt` | `#e7ecf7` | 淡いラベンダー地（ステータスカード・選択中ピル・画像プレースホルダ） |
+| `--text` | `#3b4266` | 本文・名前タグ地 |
+| `--dim` | `#8b93b1` | 補助文字・非選択タブ |
+| `--border` | `#ccd6ee` | 枠線 |
+| `--accent` | `#6d84ba` | アクセント（選択タブ・主ボタン・アイコン） |
 | `--on-accent` | `#ffffff` | アクセント上の文字 |
-| `--accent-soft` | `#dbe4f5` | アクセント淡（選択タブのピル地・背景ドット） |
+| `--accent-soft` | `#dde5f5` | アクセント淡（背景ドット等） |
 | `--star` | `#f2c94c` | 星モチーフ |
 | `--blush` | `#e8a7bf` | 頬紅モチーフ |
-| `--card-shadow` | `#c3cee8` | カードのハードシャドウ |
-| `--radius` | `14px` | カード角丸 |
+| `--card-shadow` | `rgba(110,128,175,0.16)` | カードの柔らかい影の色 |
+| `--radius` | `28px` | カード角丸 |
 
 ### ダーク（prefers-color-scheme: dark）
 
@@ -46,20 +48,19 @@ CSS変数として定義し、全画面でこの変数だけを使うこと。�
 | `--accent-soft` | `#333c5e` |
 | `--star` | `#f2c94c` |
 | `--blush` | `#e8a7bf` |
-| `--card-shadow` | `#12172a` |
+| `--card-shadow` | `rgba(10,14,28,0.45)` |
 
 ### 著者バッジ色パレット
 
-イニシャル円の地色は、名前のハッシュで次から選ぶ。文字は白・太字。
+イニシャル円の地色は、名前のハッシュで次から選ぶ。文字は白・weight 600。
 
-`#7d92c4` / `#e8a7bf` / `#8fc1a0` / `#e0b56a` / `#a48fd0` / `#7fb6c9`
+`#6d84ba` / `#e8a7bf` / `#8fc1a0` / `#e0b56a` / `#a48fd0` / `#7fb6c9`
 
 ## 2. 背景（starfield）
 
-画面全体の背景は `--bg` 地にドット2層。
+画面全体の背景は `--bg` 地にドット1層。
 
-- 層1: `radial-gradient(circle, var(--border) 1.2px, transparent 1.3px)`、周期 46px
-- 層2: `radial-gradient(circle, var(--accent-soft) 1.2px, transparent 1.3px)`、周期 30px、offset `14px 20px`
+- `radial-gradient(circle, var(--border) 1.4px, transparent 1.5px)`、間隔（周期）72px
 
 ## 3. フォントと文字スケール
 
@@ -69,6 +70,9 @@ CSS変数として定義し、全画面でこの変数だけを使うこと。�
 "Hiragino Maru Gothic ProN", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
 ui-rounded, system-ui, sans-serif
 ```
+
+太字は全体で weight 600 に緩和する（700以上の太字は使わない）。
+例外は明記箇所のみ: Konロゴ・ステータスカードの名前・時計の時刻は weight 500。
 
 | 段階 | サイズ / 行高 |
 |---|---|
@@ -85,51 +89,56 @@ ui-rounded, system-ui, sans-serif
 - コンテンツ最大幅 672px、中央寄せ
 - 左右 padding 16px、上 padding 16px、下 padding 128px（タブバー分の逃げ）
 - ホームの縦 gap 20px、セクション内 gap 12px
-- セクション見出し: 16px 太字、アイコン 18px `--accent`、gap 8px
+- セクション見出し: 16px weight 600、アイコン 18px `--accent`、gap 8px
 - 390px 幅ではコンテンツ幅 358px になる
 
 ## 5. 共通カード（pixel-card）
 
 全カード共通の核。ここがずれると全体の印象が変わる。
 
-- 背景 `--surface`
-- 枠 2px solid `--border`
-- 角丸 14px（`--radius`）
-- 影 `4px 4px 0 var(--card-shadow)`（ぼかしなしのハードシャドウ）
+- 背景 `--surface`（ステータスカードのみ `--surface-alt` の淡いラベンダー地）
+- 枠 1px solid `--border`
+- 角丸 28px（`--radius`）
+- 影 `0 8px 24px var(--card-shadow)`（柔らかい影。ハードシャドウは使わない）
 
 ## 6. 部品別仕様
 
+### Konロゴ（ホーム）
+
+- 54px、weight 500、色 `#6179ae`。細い手書き風レタリングとし、
+  太字バブル風（weight 800＋text-shadow 等）にしない
+
 ### ステータスカード＋時計カード（ホーム）
 
-- pixel-card、padding 16px
-- アイコン 36×36px 円形、枠 2px `--border`
-- 名前 20px 太字、その横に今の状態 14px `--dim`、gap 8px
-- 編集ボタン 36×36px 円形、枠 2px `--border`、地 `--surface-alt`、鉛筆アイコン 16px `--accent`
-- 時計ストリップ: カード内、上 margin 8px、全幅、地 `--surface-alt`、角丸 16px、
-  padding 左右16px 上下10px、高さ 46px、影なし
-  - AM/PM: 12px 太字 `--dim`、字間 0.025em
-  - 時刻: 26px 太字、行高1、tabular-nums
-  - 日付: 12px `--dim`、右寄せ
+- pixel-card、地は淡いラベンダー `--surface-alt`、padding 24px
+- アイコン 36×36px 円形、枠 1px `--border`
+- 名前 22px weight 500、その横に今の状態・ひとこと 17px、gap 8px
+- 編集ボタン 44×44px 円形、枠 1px `--border`、地は白 `--surface`、鉛筆アイコン 16px `--accent`
+- 時計ストリップ: カード内、上 margin 8px、全幅、地は白 `--surface`、角丸 22px、
+  padding 左右16px 上下10px、高さ 64px、影なし
+  - AM/PM: 15px `--dim`、字間 0.025em
+  - 時刻: 36px weight 500、行高1、tabular-nums
+  - 日付: 15px `--dim`、右寄せ
 
 ### お部屋画像
 
 - pixel-card、overflow hidden
 - 画像 16:9、object-cover。地は `--surface-alt`
-- 再生成ボタン: 右上 12px、36×36px 円形、枠 2px `--border`、地 `--surface`、
-  アイコン 16px `--accent`、影 `3px 3px 0 var(--card-shadow)`
+- 再生成ボタン: 右上 12px、36×36px 円形、枠 1px `--border`、地 `--surface`、
+  アイコン 16px `--accent`、影 `0 4px 12px var(--card-shadow)`
 
 ### 名前タグ／ひとことタグ（お部屋画像上）
 
 - 配置: 画像左下 12px、横並び gap 6px、最大幅 72%
-- 名前タグ: 角丸 6px、地 `--text`、文字 `--surface`、14px 太字、
+- 名前タグ: 角丸 6px、地 `--text`、文字 `--surface`、14px weight 600、
   padding 左右10px 上下4px、高さ 28px
-- ひとことタグ: 角丸 6px、地 `--surface` の90%不透明、文字 `--text`、12px 太字、
+- ひとことタグ: 角丸 6px、地 `--surface` の90%不透明、文字 `--text`、12px weight 600、
   padding 左右8px 上下4px、高さ 24px、影あり。ひとこと未設定時は表示しない
 - 名前タグとひとことタグは地と文字が反転した関係。入れ替えないこと
 
 ### みんなのお部屋（グループ行＋メンバー画面）
 
-- ホームの行はグループ単位: 角丸の大きな行カード、左にグループアイコン（角丸四角サムネイル。未設定時はメンバーのお部屋画像）、グループ名、その下にアクセント色の人数表示、右にシェブロン。ドット群やスマイル等の意味のない装飾は置かない
+- ホームの行はグループ単位: 角丸の大きな行カード、左にグループアイコン 72×72px・角丸 20px（未設定時はメンバーのお部屋画像）、グループ名 20px、その下にアクセント色の人数表示、右にシェブロン。ドット群やスマイル等の意味のない装飾は置かない
 - 行タップでグループのメンバー画面: ヘッダーは戻る＋共有ボタン＋シェブロン付きグループ名（タップでグループ編集）。カレンダー／チャットのピルやページドットは置かない
 - メンバーが3人以下: 画面幅いっぱいの大きなタイル縦積み（1人は中央に大きな1枚）。4人以上: 2列グリッド、タイル同士の隙間は細い線のみ
 - タイル: お部屋画像全面、左上に丸アイコン＋名前、状態・ひとことを白文字で重ねる。画像なしは薄いプレースホルダ
@@ -140,8 +149,8 @@ ui-rounded, system-ui, sans-serif
 
 - 全体が1枚の pixel-card（overflow hidden、投稿間は 1px `--border` の区切り線）
 - 各投稿 padding 左右16px 上下12px、gap 12px
-- アバター 40×40px 円形（枠 1px `--border`、またはイニシャル 16px 太字白）
-- 名前 15px 太字、時刻 14px `--dim`
+- アバター 40×40px 円形（枠 1px `--border`、またはイニシャル 16px weight 600白）
+- 名前 15px weight 600、時刻 14px `--dim`
 - ブックマーク／削除ボタン 32×32px 円形、アイコン 15px
 - 本文 15px、行高 1.625、上 margin 2px
 - 日時 12px `--dim`、上 margin 6px
@@ -152,29 +161,32 @@ ui-rounded, system-ui, sans-serif
 
 - ベース min-height 32px
 - 主ボタン（保存・生成など）: min-height 44px、ピル（角丸 full）、地 `--accent`、
-  文字 `--on-accent` 太字、左右 padding 16px
-- ポストする: min-height 40px、左右 padding 20px、15px 太字
-- FAB（＋）: 56×56px 円形、地 `--accent`、アイコン 28px・線幅 2.5、右 16px・タブバー上
-- 副ボタン: 枠 2px `--border`、地 `--surface`、文字 `--accent` 太字、ピル、min-height 36〜44px
-- 入力欄: 角丸 8px、枠 2px `--border`、地 `--surface`、padding 左右12px 上下8px、14px
+  文字 `--on-accent` weight 600、左右 padding 16px
+- ポストする: min-height 40px、左右 padding 20px、15px weight 600
+- FAB（＋）: 60×60px 円形、地は白 `--surface`、枠 1px `--border`、柔らかい影、右 16px・タブバー上
+- 副ボタン: 枠 1px `--border`、地 `--surface`、文字 `--accent` weight 600、ピル、min-height 36〜44px
+- 入力欄: 角丸 8px、枠 1px `--border`、地 `--surface`、padding 左右12px 上下8px、14px
 - 無効時 opacity 0.4〜0.6
 
-### タブバー
+### タブバー（下部ナビ）
 
-- 浮いたピル型ナビゲーション（画面下部、左右に余白、丸い＋ボタンが隣に付く。＋からどのタブでも投稿画面が開く）
-- 内側最大幅 672px、5等分（Kon）／6等分（マイルーム）
-- 各ボタン min-height 56px、padding 上下8px 左右2px、gap 2px、太字
-- アイコン 22px。選択時は 48×32px ピル地 `--accent-soft`
-- ラベル 11px、行高 1.25、改行なし
+- 浮いたピル型ナビゲーション（画面下部、左右に余白）。高さ 54px ＋ safe-area
+- 内側最大幅 672px、3等分（Kon）／4等分（マイルーム）
+- 選択中タブのみ、淡いラベンダー地 `--surface-alt` のピルにアイコン＋ラベルを表示する。
+  非選択タブはアイコンのみ（ラベルなし）
+- アイコン 22px、ラベル 11px、行高 1.25、改行なし、weight 600
 - 選択色 `--accent`、非選択 `--dim`
-- 高さ約 64px ＋ 上枠 2px ＋ safe-area
+- ＋ボタン: 白 `--surface` の 60×60px 円形（枠 1px `--border`、柔らかい影）。
+  どのタブでも投稿画面が開く
+- グループ画面内のサブタブ（お部屋／タイムライン／ブックマーク）: 高さ 50px、
+  アイコン＋ラベル表示。＋は白 60×60px 円形で、ナビの右上に浮遊させる
 
 ### その他
 
-- 同期中バッジ: 枠 1px `#e0b56a`、地 `#fdf6e0`、文字 `#6b5a1e`、11px 太字ピル、
+- 同期中バッジ: 枠 1px `#e0b56a`、地 `#fdf6e0`、文字 `#6b5a1e`、11px weight 600ピル、
   padding 左右8px 上下2px（ダーク: 地 `#3a341f`、文字 `#f2d98c`）
 - エラー文字 14px red-600（ダーク red-400）
-- 生成中ベール: 黒25%半透明 ＋ ピル（地 `--surface`、14px 太字 `--accent`、
+- 生成中ベール: 黒25%半透明 ＋ ピル（地 `--surface`、14px weight 600 `--accent`、
   padding 左右16px 上下8px）
 
 ## 7. 画面リファレンスと照合ループ
@@ -194,7 +206,7 @@ ui-rounded, system-ui, sans-serif
 ## 8. やってはいけないこと
 
 - 色や寸法を印象で決めること（このファイルの数値を使う）
-- カードの影をぼかすこと（ハードシャドウが核）
+- カードにハードシャドウ（ぼかしなしのずらし影）を使うこと（影は柔らかい `0 8px 24px` が核）
 - 説明文・注意書き・同期ステータス表示を足すこと（SPEC.md の方針）
 - 名前タグとひとことタグの色関係を入れ替えること
 - 時計を部屋画像の上に置くこと（ステータスカード内／プロフィール最上部）
