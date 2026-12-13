@@ -72,7 +72,7 @@ ui-rounded, system-ui, sans-serif
 ```
 
 太字は全体で weight 600 に緩和する（700以上の太字は使わない）。
-例外は明記箇所のみ: Konロゴ・ステータスカードの名前・時計の時刻は weight 500。
+例外は明記箇所のみ: Kon.ロゴ・ステータスカードの名前・時計の時刻は weight 500。
 
 | 段階 | サイズ / 行高 |
 |---|---|
@@ -103,7 +103,7 @@ ui-rounded, system-ui, sans-serif
 
 ## 6. 部品別仕様
 
-### Konロゴ（ホーム）
+### Kon.ロゴ（ホーム）
 
 - 44px、weight 500、色 `#6179ae`。細い手書き風レタリングとし、
   太字バブル風（weight 800＋text-shadow 等）にしない
@@ -224,7 +224,7 @@ ui-rounded, system-ui, sans-serif
 
 ### ホーム
 
-- ヘッダー行: 左に Kon ロゴ44px weight 500 `#6179ae`、右に自分の丸アイコン56px
+- ヘッダー行: 左に Kon. ロゴ44px weight 500 `#6179ae`、右に自分の丸アイコン56px
 - ステータスカード: 淡ラベンダー地 `--surface-alt`、padding20〜24px、角丸28px
   - 1行目: 名前20px weight 500、その横に状態・ひとこと14px `--dim`、右端に編集ボタン44px円形・白地・鉛筆16px
   - 時計ストリップ: 白地、角丸22px、高さ64px、左右padding16px。AM/PM 15px `--dim`、時刻28px weight 500 tabular-nums、日付15px `--dim` 右寄せ
